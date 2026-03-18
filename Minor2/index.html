@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ACN Assignment — Campus Network Circular Topology</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#fff;font-family:'IBM Plex Sans',Arial,sans-serif;}
+.hdr{background:#0f172a;padding:22px 44px;border-bottom:4px solid #1d4ed8;}
+.hdr h1{font-size:20px;font-weight:700;color:#f8fafc;}
+.hdr p{font-size:12px;color:#94a3b8;font-family:'IBM Plex Mono',monospace;margin-top:4px;}
+.wrap{overflow:auto;background:#fff;}
+svg{display:block;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <h1>ACN Assignment — Campus Network Topology</h1>
+  <p>10 VLANs · 16,850 Total Users · Internet → Firewall (IDS/IPS) → Core Router (HSRP) → Core L3 Switch (Inter-VLAN) → Distribution SW → Access SW → End Devices  |  Data Center with DHCP · DNS · Servers</p>
+</div>
+<div class="wrap">
+<svg viewBox="0 0 3200 2580" width="3200" height="2580" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+  <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<pattern id="dot" width="26" height="26" patternUnits="userSpaceOnUse">
+  <circle cx="13" cy="13" r="0.85" fill="#d4d8e2"/>
+</pattern>
+</defs>
+<rect width="3200" height="2580" fill="#f7f8fb"/>
+<rect width="3200" height="2580" fill="url(#dot)"/>
+<rect x="0" y="0" width="3200" height="68" fill="#0f172a"/>
+<text x="1600" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#f8fafc" font-family="IBM Plex Sans,Arial,sans-serif">ACN Assignment — Campus Network Circular Topology</text>
+<text x="1600" y="50" text-anchor="middle" font-size="11" fill="#94a3b8" font-family="IBM Plex Mono,Courier New,monospace">Internet → Firewall (IDS/IPS+WAF) → Core Routers R1/R2 (HSRP) → Core L3 Switch (All VLANs SVIs) → Distribution Switches → Access Switches → End Devices</text>
+<rect x="10" y="80" width="20" height="120" rx="4" fill="#3b82f6" opacity="0.18"/>
+<text x="20" y="140" text-anchor="middle" font-size="9" font-weight="700" fill="#3b82f6" font-family="IBM Plex Sans,Arial,sans-serif" transform="rotate(-90 20 140)">Internet</text>
+<rect x="10" y="200" width="20" height="100" rx="4" fill="#c2410c" opacity="0.18"/>
+<text x="20" y="250" text-anchor="middle" font-size="9" font-weight="700" fill="#c2410c" font-family="IBM Plex Sans,Arial,sans-serif" transform="rotate(-90 20 250)">Firewall</text>
+<rect x="10" y="305" width="20" height="80" rx="4" fill="#166534" opacity="0.18"/>
+<text x="20" y="345" text-anchor="middle" font-size="9" font-weight="700" fill="#166534" font-family="IBM Plex Sans,Arial,sans-serif" transform="rotate(-90 20 345)">Router</text>
+<rect x="10" y="390" width="20" height="80" rx="4" fill="#166534" opacity="0.18"/>
+<text x="20" y="430" text-anchor="middle" font-size="9" font-weight="700" fill="#166534" font-family="IBM Plex Sans,Arial,sans-serif" transform="rotate(-90 20 430)">Router R2</text>
+<rect x="10" y="480" width="20" height="560" rx="4" fill="#0d9488" opacity="0.18"/>
+<text x="20" y="760" text-anchor="middle" font-size="9" font-weight="700" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif" transform="rotate(-90 20 760)">L3 Switch + Spokes begin</text>
+<rect x="10" y="1040" width="20" height="360" rx="4" fill="#6d28d9" opacity="0.18"/>
+<text x="20" y="1220" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9" font-family="IBM Plex Sans,Arial,sans-serif" transform="rotate(-90 20 1220)">Dist Switches</text>
+<rect x="10" y="1400" width="20" height="400" rx="4" fill="#b45309" opacity="0.18"/>
+<text x="20" y="1600" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309" font-family="IBM Plex Sans,Arial,sans-serif" transform="rotate(-90 20 1600)">Access Switches</text>
+<rect x="10" y="1800" width="20" height="240" rx="4" fill="#374151" opacity="0.18"/>
+<text x="20" y="1920" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif" transform="rotate(-90 20 1920)">VLAN Zones (upper arc)</text>
+<line x1="1900" y1="1096" x2="1900" y2="1976" stroke="#991b1b" stroke-width="2.5" stroke-dasharray="10 5"/>
+<text x="1912" y="1560" text-anchor="start" font-size="9" font-weight="600" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">DC dedicated link</text>
+<ellipse cx="1900" cy="165" rx="92" ry="58" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<ellipse cx="1874" cy="160" rx="42" ry="28" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+<ellipse cx="1932" cy="159" rx="46" ry="30" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="1900" y="161" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">Internet / ISP Cloud</text>
+<text x="1900" y="178" text-anchor="middle" font-size="11" font-weight="400" fill="#1d4ed8" font-family="IBM Plex Mono,Courier New,monospace">Public IP: 203.0.113.2</text>
+<line x1="1900" y1="223" x2="1900" y2="228" stroke="#c2410c" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="1908" y="218" text-anchor="start" font-size="9" font-weight="600" fill="#c2410c" font-family="IBM Plex Sans,Arial,sans-serif">WAN</text>
+<rect x="1770" y="233" width="260" height="90" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+<text x="1900" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#7c2d12" font-family="IBM Plex Sans,Arial,sans-serif">Firewall + NAT</text>
+<text x="1900" y="270" text-anchor="middle" font-size="11" font-weight="400" fill="#9a3412" font-family="IBM Plex Sans,Arial,sans-serif">Stateful · ACL · IDS/IPS · WAF</text>
+<text x="1900" y="288" text-anchor="middle" font-size="11" font-weight="400" fill="#c2410c" font-family="IBM Plex Mono,Courier New,monospace">WAN: 203.0.113.1</text>
+<text x="1900" y="304" text-anchor="middle" font-size="11" font-weight="400" fill="#c2410c" font-family="IBM Plex Mono,Courier New,monospace">LAN: 10.10.10.5</text>
+<text x="1900" y="318" text-anchor="middle" font-size="9" font-weight="400" fill="#ea580c" font-family="IBM Plex Sans,Arial,sans-serif">NAT: all 10.x.x.x → 203.0.113.1 (PAT)</text>
+<line x1="1770" y1="278" x2="1747" y2="278" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 3"/>
+<rect x="1593" y="253" width="155" height="50" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="1670" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12" font-family="IBM Plex Sans,Arial,sans-serif">IDS / IPS</text>
+<text x="1670" y="284" text-anchor="middle" font-size="10" font-weight="400" fill="#c2410c" font-family="IBM Plex Sans,Arial,sans-serif">Snort · Suricata</text>
+<text x="1670" y="298" text-anchor="middle" font-size="9" font-weight="400" fill="#ea580c" font-family="IBM Plex Sans,Arial,sans-serif">Inline detection</text>
+<line x1="2030" y1="278" x2="2053" y2="278" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="5 3"/>
+<rect x="2053" y="253" width="155" height="50" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="2130" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12" font-family="IBM Plex Sans,Arial,sans-serif">WAF</text>
+<text x="2130" y="284" text-anchor="middle" font-size="10" font-weight="400" fill="#c2410c" font-family="IBM Plex Sans,Arial,sans-serif">Web App Firewall</text>
+<text x="2130" y="298" text-anchor="middle" font-size="9" font-weight="400" fill="#ea580c" font-family="IBM Plex Sans,Arial,sans-serif">HTTP/S filter</text>
+<!-- Firewall splits into two lines going to R1 (left) and R2 (right) in parallel -->
+<line x1="1860" y1="323" x2="1710" y2="348" stroke="#166534" stroke-width="2.5" marker-end="url(#ar)"/>
+<line x1="1940" y1="323" x2="2090" y2="348" stroke="#166534" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ar)"/>
+
+<!-- R1 — HSRP Active (left) -->
+<rect x="1560" y="358" width="300" height="80" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="2.5"/>
+<text x="1710" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d" font-family="IBM Plex Sans,Arial,sans-serif">Core Router R1 — HSRP Active</text>
+<text x="1710" y="394" text-anchor="middle" font-size="11" font-weight="400" fill="#166534" font-family="IBM Plex Mono,Courier New,monospace">IP: 10.10.10.2  |  HSRP VIP: 10.10.10.4</text>
+<text x="1710" y="410" text-anchor="middle" font-size="10" font-weight="400" fill="#15803d" font-family="IBM Plex Sans,Arial,sans-serif">BGP / OSPF · QoS · Internet routing</text>
+<text x="1710" y="424" text-anchor="middle" font-size="9" font-weight="400" fill="#166534" font-family="IBM Plex Sans,Arial,sans-serif">Forwards traffic → Core L3 Switch</text>
+
+<!-- R2 — HSRP Standby (right) -->
+<rect x="1940" y="358" width="300" height="80" rx="8" fill="#f0fdf4" stroke="#166534" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="2090" y="376" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d" font-family="IBM Plex Sans,Arial,sans-serif">Core Router R2 — HSRP Standby</text>
+<text x="2090" y="394" text-anchor="middle" font-size="11" font-weight="400" fill="#166534" font-family="IBM Plex Mono,Courier New,monospace">IP: 10.10.10.3  |  Same segment as R1</text>
+<text x="2090" y="410" text-anchor="middle" font-size="10" font-weight="400" fill="#15803d" font-family="IBM Plex Sans,Arial,sans-serif">HSRP peer · Automatic failover</text>
+<text x="2090" y="424" text-anchor="middle" font-size="9" font-weight="400" fill="#166534" font-family="IBM Plex Sans,Arial,sans-serif">Takes over as Active if R1 fails</text>
+
+<!-- HSRP peer link between R1 and R2 -->
+<line x1="1860" y1="398" x2="1940" y2="398" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="1900" y="393" text-anchor="middle" font-size="8" font-weight="600" fill="#166534" font-family="IBM Plex Sans,Arial,sans-serif">HSRP peer link</text>
+
+<!-- R1 down to Core L3 Switch -->
+<line x1="1710" y1="438" x2="1850" y2="1023" stroke="#0d9488" stroke-width="2.5" marker-end="url(#ar)"/>
+<!-- R2 down to Core L3 Switch -->
+<line x1="2090" y1="438" x2="1960" y2="1023" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ar)"/>
+<text x="1908" y="750" text-anchor="start" font-size="9" font-weight="600" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif">Trunk to Core L3</text>
+<rect x="1750" y="1023" width="300" height="74" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="3"/>
+<text x="1900" y="1038" text-anchor="middle" font-size="16" font-weight="700" fill="#134e4a" font-family="IBM Plex Sans,Arial,sans-serif">Core L3 Switch</text>
+<text x="1900" y="1056" text-anchor="middle" font-size="10" font-weight="400" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif">All 10 VLAN SVIs here · Inter-VLAN Routing · DHCP relay</text>
+<text x="1900" y="1072" text-anchor="middle" font-size="10" font-weight="400" fill="#0f766e" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.1   ip helper-address 10.10.10.10 on each SVI</text>
+<text x="1900" y="1088" text-anchor="middle" font-size="10" font-weight="400" fill="#14b8a6" font-family="IBM Plex Sans,Arial,sans-serif">Default GW for ALL VLANs: 10.10.10.1</text>
+<!-- WLC — repositioned to left of Core L3 Switch, clearly visible -->
+<!-- Connection: from Core L3 Switch left edge (x=1750,y=1060) to WLC right edge (x=1530,y=1060) -->
+<line x1="1750" y1="1060" x2="1540" y2="1060" stroke="#0891b2" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#ar)"/>
+<text x="1645" y="1050" text-anchor="middle" font-size="9" font-weight="600" fill="#0891b2" font-family="IBM Plex Sans,Arial,sans-serif">Mgmt link</text>
+<!-- WLC box: x=1290 y=1020 w=250 h=80 — fully in open space -->
+<rect x="1285" y="1018" width="256" height="88" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2.5"/>
+<rect x="1285" y="1018" width="256" height="30" rx="8" fill="#0891b2"/>
+<rect x="1285" y="1040" width="256" height="6" fill="#0891b2"/>
+<text x="1413" y="1038" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">WLC — Wireless Controller</text>
+<text x="1413" y="1062" text-anchor="middle" font-size="11" font-weight="600" fill="#164e63" font-family="IBM Plex Mono,Courier New,monospace">IP: 10.10.10.6</text>
+<text x="1413" y="1078" text-anchor="middle" font-size="10" font-weight="400" fill="#0e7490" font-family="IBM Plex Sans,Arial,sans-serif">Manages all campus APs (VLAN 10 mgmt)</text>
+<text x="1413" y="1093" text-anchor="middle" font-size="9" font-weight="400" fill="#0891b2" font-family="IBM Plex Sans,Arial,sans-serif">802.1X wireless auth · SSID-to-VLAN mapping</text>
+<line x1="1986.0" y1="937.1" x2="2027.9" y2="817.6" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="2150.7" y1="761.8" x2="2159.8" y2="629.2" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="2282.6" y1="573.4" x2="2322.2" y2="520.1" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1984.3000000000002" y="757.7" width="210" height="64" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="2089.3" y="777.7" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-1</text>
+<text x="2089.3" y="793.7" text-anchor="middle" font-size="10" font-weight="400" fill="#1d4ed8" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 10 trunk · ACL · STP</text>
+<text x="2089.3" y="807.7" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.200.11</text>
+<rect x="2116.2" y="569.3" width="210" height="64" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="2221.2" y="589.3" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-1</text>
+<text x="2221.2" y="605.3" text-anchor="middle" font-size="10" font-weight="400" fill="#1d4ed8" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="2221.2" y="619.3" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.21</text>
+<rect x="2271.3" y="156.5" width="244" height="398" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<rect x="2271.3" y="156.5" width="244" height="42" rx="8" fill="#1d4ed8"/>
+<rect x="2271.3" y="190.5" width="244" height="8" fill="#1d4ed8"/>
+<text x="2393.3" y="172.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 10 — Core Switch VLAN</text>
+<text x="2393.3" y="188.5" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">200 Members</text>
+<text x="2393.3" y="214.5" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.10.0/24</text>
+<text x="2393.3" y="230.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.10.1</text>
+<text x="2393.3" y="244.5" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="2393.3" y="258.5" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 254</text>
+<line x1="2281.3" y1="266.5" x2="2505.3" y2="266.5" stroke="#1d4ed8" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="2393.3" y="278.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="2393.3" y="292.5" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.10.100 –</text>
+<text x="2393.3" y="304.5" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.10.254</text>
+<line x1="2281.3" y1="312.5" x2="2505.3" y2="312.5" stroke="#1d4ed8" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="2393.3" y="328.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="2283.3" y="333.5" width="10" height="10" rx="2" fill="#374151"/>
+<text x="2298.3" y="342.5" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Network Switches</text>
+<rect x="2283.3" y="353.5" width="10" height="10" rx="2" fill="#059669"/>
+<text x="2298.3" y="362.5" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs (mgmt)</text>
+<rect x="2283.3" y="373.5" width="10" height="10" rx="2" fill="#c2410c"/>
+<text x="2298.3" y="382.5" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Routers, WLC, FW</text>
+<text x="2393.3" y="542.5" text-anchor="middle" font-size="9" font-weight="600" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-1 · ACL enabled</text>
+<line x1="2037.1" y1="999.3" x2="2103.9" y2="940.2" stroke="#7c3aed" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="2299.5" y1="912.6" x2="2314.2" y2="847.0" stroke="#7c3aed" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="2509.8" y1="819.4" x2="2572.9" y2="793.1" stroke="#7c3aed" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="2096.7" y="894.4" width="210" height="64" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="2201.7" y="914.4" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-2</text>
+<text x="2201.7" y="930.4" text-anchor="middle" font-size="10" font-weight="400" fill="#7c3aed" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 11 trunk · ACL · STP</text>
+<text x="2201.7" y="944.4" text-anchor="middle" font-size="9" font-weight="400" fill="#4c1d95" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.12</text>
+<rect x="2307.0" y="801.2" width="210" height="64" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="2412.0" y="821.2" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-2</text>
+<text x="2412.0" y="837.2" text-anchor="middle" font-size="10" font-weight="400" fill="#7c3aed" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="2412.0" y="851.2" text-anchor="middle" font-size="9" font-weight="400" fill="#4c1d95" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.22</text>
+<rect x="2564.3" y="512.7" width="244" height="398" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+<rect x="2564.3" y="512.7" width="244" height="42" rx="8" fill="#7c3aed"/>
+<rect x="2564.3" y="546.7" width="244" height="8" fill="#7c3aed"/>
+<text x="2686.3" y="528.7" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 11 — Dept 1</text>
+<text x="2686.3" y="544.7" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">350 Members</text>
+<text x="2686.3" y="570.7" text-anchor="middle" font-size="11" font-weight="600" fill="#4c1d95" font-family="IBM Plex Mono,Courier New,monospace">10.10.11.0/23</text>
+<text x="2686.3" y="586.7" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.11.1</text>
+<text x="2686.3" y="600.7" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="2686.3" y="614.7" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 510</text>
+<line x1="2574.3" y1="622.7" x2="2798.3" y2="622.7" stroke="#7c3aed" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="2686.3" y="634.7" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="2686.3" y="648.7" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.11.2 –</text>
+<text x="2686.3" y="660.7" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.254</text>
+<line x1="2574.3" y1="668.7" x2="2798.3" y2="668.7" stroke="#7c3aed" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="2686.3" y="684.7" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="2576.3" y="689.7" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="2591.3" y="698.7" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="2576.3" y="709.7" width="10" height="10" rx="2" fill="#059669"/>
+<text x="2591.3" y="718.7" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs</text>
+<rect x="2576.3" y="729.7" width="10" height="10" rx="2" fill="#b45309"/>
+<text x="2591.3" y="738.7" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Printers</text>
+<rect x="2576.3" y="749.7" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="2591.3" y="758.7" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">IP Phones</text>
+<text x="2686.3" y="898.7" text-anchor="middle" font-size="9" font-weight="600" fill="#4c1d95" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-2 · ACL enabled</text>
+
+<!-- ═══ VLAN 12 REDESIGN — non-overlapping ═══ -->
+
+<!-- Core L3 → Dist-SW-3 updated line -->
+<line x1="2050" y1="1060" x2="2495" y2="1031" stroke="#0d9488" stroke-width="2.2" marker-end="url(#ar)"/>
+<text x="2272" y="1025" text-anchor="middle" font-size="8" font-weight="600" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif">trunk</text>
+
+<!-- Drop shadow -->
+<rect x="2063" y="963" width="1114" height="268" rx="12" fill="#0d948820"/>
+
+<!-- Main panel -->
+<rect x="2058" y="958" width="1114" height="268" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/>
+
+<!-- Header band -->
+<rect x="2058" y="958" width="1114" height="36" rx="12" fill="#0d9488"/>
+<rect x="2058" y="986" width="1114" height="8" fill="#0d9488"/>
+
+<!-- VLAN title -->
+<text x="2076" y="973" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 12 — Dept 2</text>
+<text x="2076" y="988" font-size="8.5" fill="#5eead4" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.0/22  ·  GW 10.10.12.1  ·  DHCP 10.10.12.2–10.10.15.254  ·  600 Members  ·  1,022 IPs</text>
+
+<!-- Legend (top-right corner of panel) -->
+<rect x="2954" y="960" width="216" height="32" rx="6" fill="#0a5a54"/>
+<text x="3062" y="971" text-anchor="middle" font-size="8" font-weight="700" fill="#5eead4" font-family="IBM Plex Sans,Arial,sans-serif">Legend</text>
+<rect x="2958" y="976" width="8" height="8" rx="1" fill="#1d4ed8"/>
+<text x="2970" y="983" font-size="7.5" fill="#5eead4" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<rect x="2988" y="976" width="8" height="8" rx="1" fill="#7c3aed"/>
+<text x="3000" y="983" font-size="7.5" fill="#5eead4" font-family="IBM Plex Sans,Arial,sans-serif">Phone</text>
+<rect x="3030" y="976" width="8" height="8" rx="1" fill="#b45309"/>
+<text x="3042" y="983" font-size="7.5" fill="#5eead4" font-family="IBM Plex Sans,Arial,sans-serif">Printer</text>
+<rect x="3076" y="976" width="8" height="8" rx="1" fill="#dc2626"/>
+<text x="3088" y="983" font-size="7.5" fill="#5eead4" font-family="IBM Plex Sans,Arial,sans-serif">CCTV</text>
+
+<!-- Dist-SW-3 box -->
+<rect x="2495" y="1000" width="240" height="62" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.2"/>
+<rect x="2495" y="1000" width="5" height="62" rx="3" fill="#0d9488"/>
+<text x="2615" y="1019" text-anchor="middle" font-size="13" font-weight="700" fill="#134e4a" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-3</text>
+<text x="2615" y="1034" text-anchor="middle" font-size="9" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 12 trunk · ACL · STP Root</text>
+<text x="2615" y="1049" text-anchor="middle" font-size="8" fill="#134e4a" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.13  |  helper: 10.10.200.10</text>
+
+<!-- Dist-SW-3 → SW-3A trunk -->
+<line x1="2615" y1="1062" x2="2280" y2="1080" stroke="#0d9488" stroke-width="2" marker-end="url(#ar)"/>
+<text x="2419" y="1071" font-size="8" font-weight="600" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif">802.1Q</text>
+
+<!-- Dist-SW-3 → SW-3B trunk -->
+<line x1="2615" y1="1062" x2="2950" y2="1080" stroke="#0d9488" stroke-width="2" marker-end="url(#ar)"/>
+<text x="2792" y="1071" font-size="8" font-weight="600" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif">802.1Q</text>
+
+<!-- Access-SW-3A -->
+<rect x="2183" y="1080" width="195" height="56" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<rect x="2183" y="1080" width="195" height="5" rx="6" fill="#0d9488"/>
+<rect x="2183" y="1083" width="195" height="3" fill="#0d9488"/>
+<text x="2280" y="1100" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-3A</text>
+<text x="2280" y="1114" text-anchor="middle" font-size="8.5" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="2280" y="1128" text-anchor="middle" font-size="7.5" fill="#134e4a" font-family="IBM Plex Mono,Courier New,monospace">10.10.10.23  |  48 ports</text>
+
+<!-- Access-SW-3B -->
+<rect x="2853" y="1080" width="195" height="56" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+<rect x="2853" y="1080" width="195" height="5" rx="6" fill="#0d9488"/>
+<rect x="2853" y="1083" width="195" height="3" fill="#0d9488"/>
+<text x="2950" y="1100" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-3B</text>
+<text x="2950" y="1114" text-anchor="middle" font-size="8.5" fill="#0d9488" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="2950" y="1128" text-anchor="middle" font-size="7.5" fill="#134e4a" font-family="IBM Plex Mono,Courier New,monospace">10.10.10.24  |  48 ports</text>
+
+<!-- Devices under SW-3A -->
+<line x1="2094.5" y1="1136" x2="2094.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2069.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2069.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2069.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2094.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2094.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">1</text>
+<text x="2094.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2147.5" y1="1136" x2="2147.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2122.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2122.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2122.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2147.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2147.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">2</text>
+<text x="2147.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2200.5" y1="1136" x2="2200.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2175.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2175.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2175.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2200.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2200.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">3</text>
+<text x="2200.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2253.5" y1="1136" x2="2253.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2228.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2228.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2228.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2253.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2253.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">4</text>
+<text x="2253.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2306.5" y1="1136" x2="2306.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2281.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2281.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2281.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2306.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2306.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">5</text>
+<text x="2306.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2359.5" y1="1136" x2="2359.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2334.5" y="1150" width="50" height="52" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<rect x="2334.5" y="1150" width="50" height="15" rx="4" fill="#7c3aed"/>
+<rect x="2334.5" y="1159" width="50" height="6" fill="#7c3aed"/>
+<text x="2359.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">Phone</text>
+<text x="2359.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95" font-family="IBM Plex Sans,Arial,sans-serif">1</text>
+<text x="2359.5" y="1198" text-anchor="middle" font-size="6.5" fill="#4c1d95" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2412.5" y1="1136" x2="2412.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2387.5" y="1150" width="50" height="52" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+<rect x="2387.5" y="1150" width="50" height="15" rx="4" fill="#b45309"/>
+<rect x="2387.5" y="1159" width="50" height="6" fill="#b45309"/>
+<text x="2412.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">Print</text>
+<text x="2412.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f" font-family="IBM Plex Sans,Arial,sans-serif">1</text>
+<text x="2412.5" y="1198" text-anchor="middle" font-size="6.5" fill="#78350f" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2465.5" y1="1136" x2="2465.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2440.5" y="1150" width="50" height="52" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<rect x="2440.5" y="1150" width="50" height="15" rx="4" fill="#dc2626"/>
+<rect x="2440.5" y="1159" width="50" height="6" fill="#dc2626"/>
+<text x="2465.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">CCTV</text>
+<text x="2465.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">1</text>
+<text x="2465.5" y="1198" text-anchor="middle" font-size="6.5" fill="#991b1b" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+
+<!-- Devices under SW-3B -->
+<line x1="2764.5" y1="1136" x2="2764.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2739.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2739.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2739.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2764.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2764.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">6</text>
+<text x="2764.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2817.5" y1="1136" x2="2817.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2792.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2792.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2792.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2817.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2817.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">7</text>
+<text x="2817.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2870.5" y1="1136" x2="2870.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2845.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2845.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2845.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2870.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2870.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">8</text>
+<text x="2870.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2923.5" y1="1136" x2="2923.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2898.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2898.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2898.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2923.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2923.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">9</text>
+<text x="2923.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="2976.5" y1="1136" x2="2976.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="2951.5" y="1150" width="50" height="52" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/>
+<rect x="2951.5" y="1150" width="50" height="15" rx="4" fill="#1d4ed8"/>
+<rect x="2951.5" y="1159" width="50" height="6" fill="#1d4ed8"/>
+<text x="2976.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">PC</text>
+<text x="2976.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">10</text>
+<text x="2976.5" y="1198" text-anchor="middle" font-size="6.5" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="3029.5" y1="1136" x2="3029.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="3004.5" y="1150" width="50" height="52" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<rect x="3004.5" y="1150" width="50" height="15" rx="4" fill="#7c3aed"/>
+<rect x="3004.5" y="1159" width="50" height="6" fill="#7c3aed"/>
+<text x="3029.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">Phone</text>
+<text x="3029.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95" font-family="IBM Plex Sans,Arial,sans-serif">2</text>
+<text x="3029.5" y="1198" text-anchor="middle" font-size="6.5" fill="#4c1d95" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="3082.5" y1="1136" x2="3082.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="3057.5" y="1150" width="50" height="52" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+<rect x="3057.5" y="1150" width="50" height="15" rx="4" fill="#b45309"/>
+<rect x="3057.5" y="1159" width="50" height="6" fill="#b45309"/>
+<text x="3082.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">Print</text>
+<text x="3082.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f" font-family="IBM Plex Sans,Arial,sans-serif">2</text>
+<text x="3082.5" y="1198" text-anchor="middle" font-size="6.5" fill="#78350f" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+<line x1="3135.5" y1="1136" x2="3135.5" y2="1150" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#ar)"/>
+<rect x="3110.5" y="1150" width="50" height="52" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+<rect x="3110.5" y="1150" width="50" height="15" rx="4" fill="#dc2626"/>
+<rect x="3110.5" y="1159" width="50" height="6" fill="#dc2626"/>
+<text x="3135.5" y="1160" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif">CCTV</text>
+<text x="3135.5" y="1184" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">2</text>
+<text x="3135.5" y="1198" text-anchor="middle" font-size="6.5" fill="#991b1b" font-family="IBM Plex Mono,Courier New,monospace">10.10.12.x</text>
+
+<!-- SW labels -->
+<text x="2280" y="1216" text-anchor="middle" font-size="7.5" font-weight="600" fill="#0f766e" font-family="IBM Plex Sans,Arial,sans-serif">SW-3A · ACL enabled</text>
+<text x="2950" y="1216" text-anchor="middle" font-size="7.5" font-weight="600" fill="#0f766e" font-family="IBM Plex Sans,Arial,sans-serif">SW-3B · ACL enabled</text>
+
+<!-- vertical divider between switch groups -->
+<line x1="2615" y1="1084" x2="2615" y2="1207" stroke="#5eead4" stroke-width="1" stroke-dasharray="4 3" stroke-opacity="0.6"/>
+
+<line x1="2017.7" y1="1153.0" x2="2075.0" y2="1243.6" stroke="#c2410c" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="2242.8" y1="1285.8" x2="2255.4" y2="1386.2" stroke="#c2410c" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="2423.2" y1="1428.4" x2="2477.3" y2="1468.7" stroke="#c2410c" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="2053.9" y="1232.7" width="210" height="64" rx="6" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="2158.9" y="1252.7" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-4</text>
+<text x="2158.9" y="1268.7" text-anchor="middle" font-size="10" font-weight="400" fill="#c2410c" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 13 trunk · ACL · STP</text>
+<text x="2158.9" y="1282.7" text-anchor="middle" font-size="9" font-weight="400" fill="#7c2d12" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.14</text>
+<rect x="2234.3" y="1375.3" width="210" height="64" rx="6" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<text x="2339.3" y="1395.3" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-4</text>
+<text x="2339.3" y="1411.3" text-anchor="middle" font-size="10" font-weight="400" fill="#c2410c" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="2339.3" y="1425.3" text-anchor="middle" font-size="9" font-weight="400" fill="#7c2d12" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.24</text>
+<rect x="2452.6" y="1394.4" width="244" height="398" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="2452.6" y="1394.4" width="244" height="42" rx="8" fill="#c2410c"/>
+<rect x="2452.6" y="1428.4" width="244" height="8" fill="#c2410c"/>
+<text x="2574.6" y="1410.4" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 13 — Dept 3</text>
+<text x="2574.6" y="1426.4" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">1,000 Members</text>
+<text x="2574.6" y="1452.4" text-anchor="middle" font-size="11" font-weight="600" fill="#7c2d12" font-family="IBM Plex Mono,Courier New,monospace">10.10.20.0/22</text>
+<text x="2574.6" y="1468.4" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.20.1</text>
+<text x="2574.6" y="1482.4" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="2574.6" y="1496.4" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 1,022</text>
+<line x1="2462.6" y1="1504.4" x2="2686.6" y2="1504.4" stroke="#c2410c" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="2574.6" y="1516.4" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="2574.6" y="1530.4" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.20.2 –</text>
+<text x="2574.6" y="1542.4" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.23.254</text>
+<line x1="2462.6" y1="1550.4" x2="2686.6" y2="1550.4" stroke="#c2410c" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="2574.6" y="1566.4" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="2464.6" y="1571.4" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="2479.6" y="1580.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="2464.6" y="1591.4" width="10" height="10" rx="2" fill="#059669"/>
+<text x="2479.6" y="1600.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs</text>
+<rect x="2464.6" y="1611.4" width="10" height="10" rx="2" fill="#b45309"/>
+<text x="2479.6" y="1620.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Printers</text>
+<rect x="2464.6" y="1631.4" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="2479.6" y="1640.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">IP Phones</text>
+<rect x="2464.6" y="1651.4" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="2479.6" y="1660.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">CCTV</text>
+<text x="2574.6" y="1780.4" text-anchor="middle" font-size="9" font-weight="600" fill="#7c2d12" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-4 · ACL enabled</text>
+<line x1="1952.7" y1="1200.4" x2="1978.3" y2="1337.2" stroke="#be185d" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="2053.5" y1="1400.8" x2="2059.0" y2="1552.5" stroke="#be185d" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="2134.2" y1="1616.1" x2="2158.5" y2="1677.0" stroke="#be185d" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1910.9" y="1337.0" width="210" height="64" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="2015.9" y="1357.0" text-anchor="middle" font-size="12" font-weight="700" fill="#831843" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-5</text>
+<text x="2015.9" y="1373.0" text-anchor="middle" font-size="10" font-weight="400" fill="#be185d" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 14 trunk · ACL · STP</text>
+<text x="2015.9" y="1387.0" text-anchor="middle" font-size="9" font-weight="400" fill="#831843" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.15</text>
+<rect x="1991.6" y="1552.3" width="210" height="64" rx="6" fill="#ffffff" stroke="#be185d" stroke-width="2"/>
+<text x="2096.6" y="1572.3" text-anchor="middle" font-size="12" font-weight="700" fill="#831843" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-5</text>
+<text x="2096.6" y="1588.3" text-anchor="middle" font-size="10" font-weight="400" fill="#be185d" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="2096.6" y="1602.3" text-anchor="middle" font-size="9" font-weight="400" fill="#831843" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.25</text>
+<rect x="2080.0" y="1666.2" width="244" height="398" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2.5"/>
+<rect x="2080.0" y="1666.2" width="244" height="42" rx="8" fill="#be185d"/>
+<rect x="2080.0" y="1700.2" width="244" height="8" fill="#be185d"/>
+<text x="2202.0" y="1682.2" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 14 — Dept 4</text>
+<text x="2202.0" y="1698.2" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">1,200 Members</text>
+<text x="2202.0" y="1724.2" text-anchor="middle" font-size="11" font-weight="600" fill="#831843" font-family="IBM Plex Mono,Courier New,monospace">10.10.24.0/21</text>
+<text x="2202.0" y="1740.2" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.24.1</text>
+<text x="2202.0" y="1754.2" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="2202.0" y="1768.2" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 2,046</text>
+<line x1="2090.0" y1="1776.2" x2="2314.0" y2="1776.2" stroke="#be185d" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="2202.0" y="1788.2" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="2202.0" y="1802.2" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.24.2 –</text>
+<text x="2202.0" y="1814.2" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.31.254</text>
+<line x1="2090.0" y1="1822.2" x2="2314.0" y2="1822.2" stroke="#be185d" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="2202.0" y="1838.2" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="2092.0" y="1843.2" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="2107.0" y="1852.2" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="2092.0" y="1863.2" width="10" height="10" rx="2" fill="#059669"/>
+<text x="2107.0" y="1872.2" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs</text>
+<rect x="2092.0" y="1883.2" width="10" height="10" rx="2" fill="#0891b2"/>
+<text x="2107.0" y="1892.2" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Lab Computers</text>
+<rect x="2092.0" y="1903.2" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="2107.0" y="1912.2" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">IP Phones</text>
+<rect x="2092.0" y="1923.2" width="10" height="10" rx="2" fill="#b45309"/>
+<text x="2107.0" y="1932.2" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Printers</text>
+<text x="2202.0" y="2052.2" text-anchor="middle" font-size="9" font-weight="600" fill="#831843" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-5 · ACL enabled</text>
+<line x1="1872.5" y1="1207.5" x2="1859.1" y2="1351.0" stroke="#1e40af" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1819.9" y1="1417.8" x2="1817.0" y2="1577.1" stroke="#1e40af" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1777.8" y1="1643.9" x2="1765.2" y2="1707.8" stroke="#1e40af" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1734.5" y="1352.4" width="210" height="64" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+<text x="1839.5" y="1372.4" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-6</text>
+<text x="1839.5" y="1388.4" text-anchor="middle" font-size="10" font-weight="400" fill="#1e40af" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 15 trunk · ACL · STP</text>
+<text x="1839.5" y="1402.4" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.16</text>
+<rect x="1692.4" y="1578.5" width="210" height="64" rx="6" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+<text x="1797.4" y="1598.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-6</text>
+<text x="1797.4" y="1614.5" text-anchor="middle" font-size="10" font-weight="400" fill="#1e40af" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="1797.4" y="1628.5" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.26</text>
+<rect x="1620.5" y="1706.4" width="244" height="398" rx="8" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5"/>
+<rect x="1620.5" y="1706.4" width="244" height="42" rx="8" fill="#1e40af"/>
+<rect x="1620.5" y="1740.4" width="244" height="8" fill="#1e40af"/>
+<text x="1742.5" y="1722.4" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 15 — Dept 5</text>
+<text x="1742.5" y="1738.4" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">1,800 Members</text>
+<text x="1742.5" y="1764.4" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.32.0/21</text>
+<text x="1742.5" y="1780.4" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.32.1</text>
+<text x="1742.5" y="1794.4" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="1742.5" y="1808.4" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 2,046</text>
+<line x1="1630.5" y1="1816.4" x2="1854.5" y2="1816.4" stroke="#1e40af" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1742.5" y="1828.4" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="1742.5" y="1842.4" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.32.2 –</text>
+<text x="1742.5" y="1854.4" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.39.254</text>
+<line x1="1630.5" y1="1862.4" x2="1854.5" y2="1862.4" stroke="#1e40af" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1742.5" y="1878.4" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="1632.5" y="1883.4" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="1647.5" y="1892.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="1632.5" y="1903.4" width="10" height="10" rx="2" fill="#059669"/>
+<text x="1647.5" y="1912.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs</text>
+<rect x="1632.5" y="1923.4" width="10" height="10" rx="2" fill="#0891b2"/>
+<text x="1647.5" y="1932.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Lab Computers</text>
+<rect x="1632.5" y="1943.4" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="1647.5" y="1952.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">IP Phones</text>
+<rect x="1632.5" y="1963.4" width="10" height="10" rx="2" fill="#b45309"/>
+<text x="1647.5" y="1972.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Printers</text>
+<text x="1742.5" y="2092.4" text-anchor="middle" font-size="9" font-weight="600" fill="#1e3a8a" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-6 · ACL enabled</text>
+<line x1="1800.3" y1="1172.1" x2="1751.7" y2="1281.1" stroke="#166534" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1609.5" y1="1331.9" x2="1598.8" y2="1452.9" stroke="#166534" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1456.6" y1="1503.7" x2="1410.7" y2="1552.2" stroke="#166534" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1575.6" y="1274.5" width="210" height="64" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+<text x="1680.6" y="1294.5" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-7</text>
+<text x="1680.6" y="1310.5" text-anchor="middle" font-size="10" font-weight="400" fill="#166534" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 16 trunk · ACL · STP</text>
+<text x="1680.6" y="1324.5" text-anchor="middle" font-size="9" font-weight="400" fill="#14532d" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.17</text>
+<rect x="1422.7" y="1446.3" width="210" height="64" rx="6" fill="#ffffff" stroke="#166534" stroke-width="2"/>
+<text x="1527.7" y="1466.3" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-7</text>
+<text x="1527.7" y="1482.3" text-anchor="middle" font-size="10" font-weight="400" fill="#166534" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="1527.7" y="1496.3" text-anchor="middle" font-size="9" font-weight="400" fill="#14532d" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.27</text>
+<rect x="1206.3" y="1503.4" width="244" height="398" rx="8" fill="#dcfce7" stroke="#166534" stroke-width="2.5"/>
+<rect x="1206.3" y="1503.4" width="244" height="42" rx="8" fill="#166534"/>
+<rect x="1206.3" y="1537.4" width="244" height="8" fill="#166534"/>
+<text x="1328.3" y="1519.4" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 16 — Dept 6</text>
+<text x="1328.3" y="1535.4" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">2,000 Members</text>
+<text x="1328.3" y="1561.4" text-anchor="middle" font-size="11" font-weight="600" fill="#14532d" font-family="IBM Plex Mono,Courier New,monospace">10.10.40.0/21</text>
+<text x="1328.3" y="1577.4" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.40.1</text>
+<text x="1328.3" y="1591.4" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="1328.3" y="1605.4" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 2,046</text>
+<line x1="1216.3" y1="1613.4" x2="1440.3" y2="1613.4" stroke="#166534" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1328.3" y="1625.4" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="1328.3" y="1639.4" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.40.2 –</text>
+<text x="1328.3" y="1651.4" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.47.254</text>
+<line x1="1216.3" y1="1659.4" x2="1440.3" y2="1659.4" stroke="#166534" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1328.3" y="1675.4" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="1218.3" y="1680.4" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="1233.3" y="1689.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="1218.3" y="1700.4" width="10" height="10" rx="2" fill="#059669"/>
+<text x="1233.3" y="1709.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs</text>
+<rect x="1218.3" y="1720.4" width="10" height="10" rx="2" fill="#b45309"/>
+<text x="1233.3" y="1729.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Printers</text>
+<rect x="1218.3" y="1740.4" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="1233.3" y="1749.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">IP Phones</text>
+<rect x="1218.3" y="1760.4" width="10" height="10" rx="2" fill="#dc2626"/>
+<text x="1233.3" y="1769.4" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">CCTV</text>
+<text x="1328.3" y="1889.4" text-anchor="middle" font-size="9" font-weight="600" fill="#14532d" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-7 · ACL enabled</text>
+<line x1="1756.7" y1="1104.4" x2="1687.0" y2="1147.6" stroke="#b45309" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1482.6" y1="1167.8" x2="1467.3" y2="1215.7" stroke="#b45309" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1262.9" y1="1235.9" x2="1197.0" y2="1255.1" stroke="#b45309" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1479.8" y="1125.7" width="210" height="64" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="1584.8" y="1145.7" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-8</text>
+<text x="1584.8" y="1161.7" text-anchor="middle" font-size="10" font-weight="400" fill="#b45309" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 17 trunk · ACL · STP</text>
+<text x="1584.8" y="1175.7" text-anchor="middle" font-size="9" font-weight="400" fill="#78350f" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.18</text>
+<rect x="1260.1" y="1193.8" width="210" height="64" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="1365.1" y="1213.8" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-8</text>
+<text x="1365.1" y="1229.8" text-anchor="middle" font-size="10" font-weight="400" fill="#b45309" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="1365.1" y="1243.8" text-anchor="middle" font-size="9" font-weight="400" fill="#78350f" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.28</text>
+<rect x="956.5999999999999" y="1115.6" width="244" height="398" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+<rect x="956.5999999999999" y="1115.6" width="244" height="42" rx="8" fill="#b45309"/>
+<rect x="956.5999999999999" y="1149.6" width="244" height="8" fill="#b45309"/>
+<text x="1078.6" y="1131.6" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 17 — Dept 7</text>
+<text x="1078.6" y="1147.6" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">2,500 Members</text>
+<text x="1078.6" y="1173.6" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f" font-family="IBM Plex Mono,Courier New,monospace">10.10.48.0/20</text>
+<text x="1078.6" y="1189.6" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.48.1</text>
+<text x="1078.6" y="1203.6" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="1078.6" y="1217.6" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 4,094</text>
+<line x1="966.5999999999999" y1="1225.6" x2="1190.6" y2="1225.6" stroke="#b45309" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1078.6" y="1237.6" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="1078.6" y="1251.6" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.48.2 –</text>
+<text x="1078.6" y="1263.6" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.63.254</text>
+<line x1="966.5999999999999" y1="1271.6" x2="1190.6" y2="1271.6" stroke="#b45309" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1078.6" y="1287.6" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="968.5999999999999" y="1292.6" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="983.5999999999999" y="1301.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="968.5999999999999" y="1312.6" width="10" height="10" rx="2" fill="#059669"/>
+<text x="983.5999999999999" y="1321.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs</text>
+<rect x="968.5999999999999" y="1332.6" width="10" height="10" rx="2" fill="#0891b2"/>
+<text x="983.5999999999999" y="1341.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Lab Computers</text>
+<rect x="968.5999999999999" y="1352.6" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="983.5999999999999" y="1361.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">IP Phones</text>
+<rect x="968.5999999999999" y="1372.6" width="10" height="10" rx="2" fill="#b45309"/>
+<text x="983.5999999999999" y="1381.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Printers</text>
+<text x="1078.6" y="1501.6" text-anchor="middle" font-size="9" font-weight="600" fill="#78350f" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-8 · ACL enabled</text>
+<line x1="1754.4" y1="1024.0" x2="1683.5" y2="989.0" stroke="#9f1239" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1475.7" y1="972.6" x2="1460.3" y2="933.8" stroke="#9f1239" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1252.5" y1="917.4" x2="1185.5" y2="901.8" stroke="#9f1239" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1474.6" y="948.8" width="210" height="64" rx="6" fill="#ffe4e6" stroke="#9f1239" stroke-width="2"/>
+<text x="1579.6" y="968.8" text-anchor="middle" font-size="12" font-weight="700" fill="#881337" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-9</text>
+<text x="1579.6" y="984.8" text-anchor="middle" font-size="10" font-weight="400" fill="#9f1239" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 18 trunk · ACL · STP</text>
+<text x="1579.6" y="998.8" text-anchor="middle" font-size="9" font-weight="400" fill="#881337" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.19</text>
+<rect x="1251.4" y="893.6" width="210" height="64" rx="6" fill="#ffffff" stroke="#9f1239" stroke-width="2"/>
+<text x="1356.4" y="913.6" text-anchor="middle" font-size="12" font-weight="700" fill="#881337" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-9</text>
+<text x="1356.4" y="929.6" text-anchor="middle" font-size="10" font-weight="400" fill="#9f1239" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="1356.4" y="943.6" text-anchor="middle" font-size="9" font-weight="400" fill="#881337" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.29</text>
+<rect x="943.0999999999999" y="654.6" width="244" height="398" rx="8" fill="#ffe4e6" stroke="#9f1239" stroke-width="2.5"/>
+<rect x="943.0999999999999" y="654.6" width="244" height="42" rx="8" fill="#9f1239"/>
+<rect x="943.0999999999999" y="688.6" width="244" height="8" fill="#9f1239"/>
+<text x="1065.1" y="670.6" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 18 — Dept 8</text>
+<text x="1065.1" y="686.6" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">3,200 Members</text>
+<text x="1065.1" y="712.6" text-anchor="middle" font-size="11" font-weight="600" fill="#881337" font-family="IBM Plex Mono,Courier New,monospace">10.10.64.0/20</text>
+<text x="1065.1" y="728.6" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.64.1</text>
+<text x="1065.1" y="742.6" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="1065.1" y="756.6" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 4,094</text>
+<line x1="953.0999999999999" y1="764.6" x2="1177.1" y2="764.6" stroke="#9f1239" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1065.1" y="776.6" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="1065.1" y="790.6" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.64.2 –</text>
+<text x="1065.1" y="802.6" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.79.254</text>
+<line x1="953.0999999999999" y1="810.6" x2="1177.1" y2="810.6" stroke="#9f1239" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1065.1" y="826.6" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="955.0999999999999" y="831.6" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="970.0999999999999" y="840.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="955.0999999999999" y="851.6" width="10" height="10" rx="2" fill="#059669"/>
+<text x="970.0999999999999" y="860.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs</text>
+<rect x="955.0999999999999" y="871.6" width="10" height="10" rx="2" fill="#0891b2"/>
+<text x="970.0999999999999" y="880.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Lab Computers</text>
+<rect x="955.0999999999999" y="891.6" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="970.0999999999999" y="900.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">IP Phones</text>
+<rect x="955.0999999999999" y="911.6" width="10" height="10" rx="2" fill="#b45309"/>
+<text x="970.0999999999999" y="920.6" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Printers</text>
+<text x="1065.1" y="1040.6" text-anchor="middle" font-size="9" font-weight="600" fill="#881337" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-9 · ACL enabled</text>
+<line x1="1793.9" y1="953.9" x2="1742.4" y2="850.7" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1591.0" y1="802.7" x2="1579.7" y2="688.0" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="1428.3" y1="640.0" x2="1379.6" y2="594.0" stroke="#374151" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="1561.7" y="794.7" width="210" height="64" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+<text x="1666.7" y="814.7" text-anchor="middle" font-size="12" font-weight="700" fill="#111827" font-family="IBM Plex Sans,Arial,sans-serif">Dist-SW-10</text>
+<text x="1666.7" y="830.7" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 19 trunk · ACL · STP</text>
+<text x="1666.7" y="844.7" text-anchor="middle" font-size="9" font-weight="400" fill="#111827" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.10.20</text>
+<rect x="1399.0" y="632.0" width="210" height="64" rx="6" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+<text x="1504.0" y="652.0" text-anchor="middle" font-size="12" font-weight="700" fill="#111827" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-10</text>
+<text x="1504.0" y="668.0" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">802.1X · PoE · Port security</text>
+<text x="1504.0" y="682.0" text-anchor="middle" font-size="9" font-weight="400" fill="#111827" font-family="IBM Plex Mono,Courier New,monospace">Mgmt: 10.10.200.30</text>
+<rect x="1169.9" y="252.89999999999998" width="244" height="398" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2.5"/>
+<rect x="1169.9" y="252.89999999999998" width="244" height="42" rx="8" fill="#374151"/>
+<rect x="1169.9" y="286.9" width="244" height="8" fill="#374151"/>
+<text x="1291.9" y="268.9" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">VLAN 19 — Dept 9</text>
+<text x="1291.9" y="284.9" text-anchor="middle" font-size="10" font-weight="400" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">4,000 Members</text>
+<text x="1291.9" y="310.9" text-anchor="middle" font-size="11" font-weight="600" fill="#111827" font-family="IBM Plex Mono,Courier New,monospace">10.10.80.0/20</text>
+<text x="1291.9" y="326.9" text-anchor="middle" font-size="10" font-weight="400" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">VLAN GW: 10.10.80.1</text>
+<text x="1291.9" y="340.9" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Default GW: 10.10.10.1</text>
+<text x="1291.9" y="354.9" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">No. of IPs: 4,094</text>
+<line x1="1179.9" y1="362.9" x2="1403.9" y2="362.9" stroke="#374151" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1291.9" y="374.9" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Pool:</text>
+<text x="1291.9" y="388.9" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.80.2 –</text>
+<text x="1291.9" y="400.9" text-anchor="middle" font-size="9" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">10.10.95.254</text>
+<line x1="1179.9" y1="408.9" x2="1403.9" y2="408.9" stroke="#374151" stroke-width="0.7" stroke-opacity="0.4"/>
+<text x="1291.9" y="424.9" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected Devices:</text>
+<rect x="1181.9" y="429.9" width="10" height="10" rx="2" fill="#1d4ed8"/>
+<text x="1196.9" y="438.9" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="1181.9" y="449.9" width="10" height="10" rx="2" fill="#059669"/>
+<text x="1196.9" y="458.9" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs</text>
+<rect x="1181.9" y="469.9" width="10" height="10" rx="2" fill="#0891b2"/>
+<text x="1196.9" y="478.9" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">Lab Computers</text>
+<rect x="1181.9" y="489.9" width="10" height="10" rx="2" fill="#7c3aed"/>
+<text x="1196.9" y="498.9" font-size="10" fill="#1e293b" font-family="IBM Plex Sans,Arial,sans-serif">IP Phones</text>
+<text x="1291.9" y="638.9" text-anchor="middle" font-size="9" font-weight="600" fill="#111827" font-family="IBM Plex Sans,Arial,sans-serif">Access-SW-10 · ACL enabled</text>
+<rect x="1765" y="1978" width="270" height="64" rx="8" fill="#fee2e2" stroke="#991b1b" stroke-width="2.5"/>
+<text x="1900" y="1998" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d" font-family="IBM Plex Sans,Arial,sans-serif">DC Distribution Switch</text>
+<text x="1900" y="2015" text-anchor="middle" font-size="10" font-weight="400" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">Server VLAN · iSCSI fabric</text>
+<text x="1900" y="2030" text-anchor="middle" font-size="10" font-weight="400" fill="#7f1d1d" font-family="IBM Plex Mono,Courier New,monospace">Subnet: 10.10.200.0/24  GW: 10.10.200.1</text>
+<line x1="1900" y1="2042" x2="1900" y2="2078" stroke="#991b1b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="350" y="2080" width="2500" height="310" rx="10" fill="#fff5f5" stroke="#991b1b" stroke-width="2.5"/>
+<rect x="350" y="2080" width="2500" height="44" rx="10" fill="#991b1b"/>
+<rect x="350" y="2116" width="2500" height="8" fill="#991b1b"/>
+<text x="1600" y="2098" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">Data Center — Server Zone</text>
+<text x="1600" y="2114" text-anchor="middle" font-size="10" font-weight="400" fill="#fecaca" font-family="IBM Plex Sans,Arial,sans-serif">DHCP · DNS · Web · File · Monitoring  —  Serves ALL 10 VLANs via Core L3 Switch inter-VLAN routing</text>
+<rect x="387" y="2136" width="474" height="220" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="387" y="2136" width="474" height="34" rx="7" fill="#dc2626"/>
+<rect x="387" y="2164" width="474" height="6" fill="#dc2626"/>
+<text x="624" y="2156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">DHCP Server</text>
+<text x="624" y="2194" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d" font-family="IBM Plex Mono,Courier New,monospace">10.10.200.10</text>
+<text x="624" y="2218" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Assigns IPs to all VLANs via relay</text>
+<line x1="399" y1="2230" x2="849" y2="2230" stroke="#fca5a5" stroke-width="0.8"/>
+<text x="624" y="2246" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected VLANs:</text>
+<text x="624" y="2262" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">All VLANs 10–19</text>
+<text x="624" y="2282" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">via Core L3 Switch</text>
+<text x="624" y="2298" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">inter-VLAN routing</text>
+<text x="624" y="2322" text-anchor="middle" font-size="9" font-weight="600" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP relay:</text>
+<text x="624" y="2338" text-anchor="middle" font-size="8" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">ip helper-address</text>
+<rect x="875" y="2136" width="474" height="220" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="875" y="2136" width="474" height="34" rx="7" fill="#dc2626"/>
+<rect x="875" y="2164" width="474" height="6" fill="#dc2626"/>
+<text x="1112" y="2156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">DNS Server</text>
+<text x="1112" y="2194" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d" font-family="IBM Plex Mono,Courier New,monospace">10.10.200.11</text>
+<text x="1112" y="2218" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Domain name resolution (campus.local)</text>
+<line x1="887" y1="2230" x2="1337" y2="2230" stroke="#fca5a5" stroke-width="0.8"/>
+<text x="1112" y="2246" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected VLANs:</text>
+<text x="1112" y="2262" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">All VLANs 10–19</text>
+<text x="1112" y="2282" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">via Core L3 Switch</text>
+<text x="1112" y="2298" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">inter-VLAN routing</text>
+<text x="1112" y="2322" text-anchor="middle" font-size="9" font-weight="600" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP relay:</text>
+<text x="1112" y="2338" text-anchor="middle" font-size="8" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">ip helper-address</text>
+<rect x="1363" y="2136" width="474" height="220" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="1363" y="2136" width="474" height="34" rx="7" fill="#dc2626"/>
+<rect x="1363" y="2164" width="474" height="6" fill="#dc2626"/>
+<text x="1600" y="2156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">Web / App</text>
+<text x="1600" y="2194" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d" font-family="IBM Plex Mono,Courier New,monospace">10.10.200.30</text>
+<text x="1600" y="2218" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">LMS · Email · Internal Portal</text>
+<line x1="1375" y1="2230" x2="1825" y2="2230" stroke="#fca5a5" stroke-width="0.8"/>
+<text x="1600" y="2246" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected VLANs:</text>
+<text x="1600" y="2262" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">All VLANs 10–19</text>
+<text x="1600" y="2282" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">via Core L3 Switch</text>
+<text x="1600" y="2298" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">inter-VLAN routing</text>
+<text x="1600" y="2322" text-anchor="middle" font-size="9" font-weight="600" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP relay:</text>
+<text x="1600" y="2338" text-anchor="middle" font-size="8" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">ip helper-address</text>
+<rect x="1851" y="2136" width="474" height="220" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="1851" y="2136" width="474" height="34" rx="7" fill="#dc2626"/>
+<rect x="1851" y="2164" width="474" height="6" fill="#dc2626"/>
+<text x="2088" y="2156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">File / NAS</text>
+<text x="2088" y="2194" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d" font-family="IBM Plex Mono,Courier New,monospace">10.10.200.40</text>
+<text x="2088" y="2218" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Shared storage · NFS · SMB</text>
+<line x1="1863" y1="2230" x2="2313" y2="2230" stroke="#fca5a5" stroke-width="0.8"/>
+<text x="2088" y="2246" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected VLANs:</text>
+<text x="2088" y="2262" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">All VLANs 10–19</text>
+<text x="2088" y="2282" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">via Core L3 Switch</text>
+<text x="2088" y="2298" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">inter-VLAN routing</text>
+<text x="2088" y="2322" text-anchor="middle" font-size="9" font-weight="600" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP relay:</text>
+<text x="2088" y="2338" text-anchor="middle" font-size="8" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">ip helper-address</text>
+<rect x="2339" y="2136" width="474" height="220" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="2339" y="2136" width="474" height="34" rx="7" fill="#dc2626"/>
+<rect x="2339" y="2164" width="474" height="6" fill="#dc2626"/>
+<text x="2576" y="2156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="IBM Plex Sans,Arial,sans-serif">Syslog / NMS</text>
+<text x="2576" y="2194" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d" font-family="IBM Plex Mono,Courier New,monospace">10.10.200.50</text>
+<text x="2576" y="2218" text-anchor="middle" font-size="10" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">SNMP v3 · Monitoring · Alerts</text>
+<line x1="2351" y1="2230" x2="2801" y2="2230" stroke="#fca5a5" stroke-width="0.8"/>
+<text x="2576" y="2246" text-anchor="middle" font-size="9" font-weight="700" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">Connected VLANs:</text>
+<text x="2576" y="2262" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b" font-family="IBM Plex Sans,Arial,sans-serif">All VLANs 10–19</text>
+<text x="2576" y="2282" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">via Core L3 Switch</text>
+<text x="2576" y="2298" text-anchor="middle" font-size="9" font-weight="400" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">inter-VLAN routing</text>
+<text x="2576" y="2322" text-anchor="middle" font-size="9" font-weight="600" fill="#374151" font-family="IBM Plex Sans,Arial,sans-serif">DHCP relay:</text>
+<text x="2576" y="2338" text-anchor="middle" font-size="8" font-weight="400" fill="#1e3a8a" font-family="IBM Plex Mono,Courier New,monospace">ip helper-address</text>
+<rect x="0" y="2404" width="3200" height="62" fill="#1e293b"/>
+<rect x="152" y="2416" width="16" height="12" rx="3" fill="#fdba74"/>
+<text x="160" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">Firewall (IDS/IPS+WAF)</text>
+<rect x="472" y="2416" width="16" height="12" rx="3" fill="#86efac"/>
+<text x="480" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">Core Routers R1+R2</text>
+<text x="480" y="2456" text-anchor="middle" font-size="8.5" font-weight="400" fill="#94a3b8" font-family="IBM Plex Sans,Arial,sans-serif">(HSRP Active/Standby)</text>
+<rect x="792" y="2416" width="16" height="12" rx="3" fill="#5eead4"/>
+<text x="800" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">Core L3 Switch</text>
+<text x="800" y="2456" text-anchor="middle" font-size="8.5" font-weight="400" fill="#94a3b8" font-family="IBM Plex Sans,Arial,sans-serif">(All VLANs · SVIs · Inter-VLAN routing)</text>
+<rect x="1112" y="2416" width="16" height="12" rx="3" fill="#c4b5fd"/>
+<text x="1120" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">Distribution Switches (1</text>
+<text x="1120" y="2456" text-anchor="middle" font-size="8.5" font-weight="400" fill="#94a3b8" font-family="IBM Plex Sans,Arial,sans-serif">per VLAN · ACL · STP)</text>
+<rect x="1432" y="2416" width="16" height="12" rx="3" fill="#fde68a"/>
+<text x="1440" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">Access Switches (802.1X</text>
+<text x="1440" y="2456" text-anchor="middle" font-size="8.5" font-weight="400" fill="#94a3b8" font-family="IBM Plex Sans,Arial,sans-serif">· PoE · Port security)</text>
+<rect x="1752" y="2416" width="16" height="12" rx="3" fill="#fca5a5"/>
+<text x="1760" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">Data Center (DHCP</text>
+<text x="1760" y="2456" text-anchor="middle" font-size="8.5" font-weight="400" fill="#94a3b8" font-family="IBM Plex Sans,Arial,sans-serif">· DNS · Servers)</text>
+<rect x="2072" y="2416" width="16" height="12" rx="3" fill="#93c5fd"/>
+<text x="2080" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">PCs / Laptops</text>
+<rect x="2392" y="2416" width="16" height="12" rx="3" fill="#6ee7b7"/>
+<text x="2400" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">Wireless APs (via</text>
+<text x="2400" y="2456" text-anchor="middle" font-size="8.5" font-weight="400" fill="#94a3b8" font-family="IBM Plex Sans,Arial,sans-serif">WLC)</text>
+<rect x="2712" y="2416" width="16" height="12" rx="3" fill="#c4b5fd"/>
+<text x="2720" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">VoIP Phones</text>
+<rect x="3032" y="2416" width="16" height="12" rx="3" fill="#67e8f9"/>
+<text x="3040" y="2442" text-anchor="middle" font-size="8.5" font-weight="400" fill="#e2e8f0" font-family="IBM Plex Sans,Arial,sans-serif">Lab Computers</text>
+</svg></div></body></html>
